@@ -23,6 +23,24 @@ Watch XNSRRSNX stream VODs, pulled straight from a YouTube playlist.
 - `npm run preview` - preview the production build
 - `npm run lint` - run ESLint
 
+## Kick VODs (optional)
+
+`api/kick-vods.ts` is a Vercel serverless function that fetches your recent Kick VODs (about the 30 most recent) and the site merges them with the YouTube playlist, each card showing a Kick or YouTube badge. Kick VODs open on kick.com.
+
+- Set `KICK_CHANNEL_SLUG` in the Vercel project's Environment Variables if your Kick username is not `xnsrrsnx`.
+- Kick has no official VOD API, so this uses the same JSON as kick.com. Kick can block server requests at any time; if it does, the site simply shows YouTube VODs only.
+- Vite's dev server does not run `/api`. Use `npx vercel dev` to test Kick locally.
+
+## Twitch VODs (optional)
+
+`api/twitch-vods.ts` uses the official Twitch Helix API to fetch your published past broadcasts (`type=archive`, up to 100). They are merged with YouTube and Kick, and Twitch cards get a purple badge and open on twitch.tv in a new tab (no embed, so there are no `parent` domain errors).
+
+1. Register an app at [dev.twitch.tv/console](https://dev.twitch.tv/console) (any OAuth redirect URL, e.g. `http://localhost`, category "Website Integration").
+2. In the Vercel project's Environment Variables set `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`. Never prefix them with `VITE_`, or the secret would ship to the browser.
+3. Optional: `TWITCH_CHANNEL_LOGIN` if your login is not `xnsrrsnx`.
+
+Twitch only keeps archives for a limited time (7 days for regular accounts, 60 days for Partners and Prime users), so older streams will not appear. If Twitch or Kick is down or not configured, the other sources still load.
+
 ## How it works
 
 `src/utils/youtube-client.ts` reads the whole playlist (`playlistItems.list`, then `videos.list` for duration, stream date and embeddable status), caches it in `localStorage` for 10 minutes, and the list page filters, searches and paginates it in the browser. Watch pages embed the video with the YouTube player.
