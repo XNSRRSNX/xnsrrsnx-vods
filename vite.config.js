@@ -45,7 +45,7 @@ export default defineConfig({
     open: true,
   },
   build: {
-    outDir: 'prod',
+    outDir: 'dist',
     emptyOutDir: true,
     sourcemap: false,
     chunkSizeWarningLimit: 1000,

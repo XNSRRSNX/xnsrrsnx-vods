@@ -19,7 +19,7 @@ Watch XNSRRSNX stream VODs, pulled straight from a YouTube playlist.
 ## Available Scripts
 
 - `npm run dev` - development server on [http://localhost:3000](http://localhost:3000)
-- `npm run build` - production build into `prod/`
+- `npm run build` - production build into `dist/`
 - `npm run preview` - preview the production build
 - `npm run lint` - run ESLint
 
