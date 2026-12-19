@@ -7,11 +7,9 @@ import EnvironmentError from './utils/EnvironmentError';
 import { queryClient } from './utils/queryClient';
 
 const envChecks: Record<string, string | undefined> = {
-  VITE_ARCHIVE_API_BASE: import.meta.env.VITE_ARCHIVE_API_BASE,
-  VITE_TWITCH_ID: import.meta.env.VITE_TWITCH_ID,
   VITE_CHANNEL: import.meta.env.VITE_CHANNEL,
-  VITE_DEFAULT_DELAY: import.meta.env.VITE_DEFAULT_DELAY,
-  VITE_DOMAIN: import.meta.env.VITE_DOMAIN,
+  VITE_YOUTUBE_API_KEY: import.meta.env.VITE_YOUTUBE_API_KEY,
+  VITE_YOUTUBE_PLAYLIST_ID: import.meta.env.VITE_YOUTUBE_PLAYLIST_ID,
 };
 
 const missingVars = Object.entries(envChecks)

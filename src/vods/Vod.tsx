@@ -1,11 +1,9 @@
 import { motion } from 'framer-motion';
+import { Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { TwitchIcon, KickIcon } from '../assets/icons';
-import { type VodData } from '../utils/archive-client';
 import CustomWidthTooltip from '../utils/CustomToolTip';
-import { toHHMMSS, getImage, getVodLink } from '../utils/helpers';
-import Chapters from './ChaptersMenu';
-import WatchMenu from './WatchMenu';
+import { toHHMMSS } from '../utils/helpers';
+import type { VodData } from '../utils/youtube-client';
 
 interface VodProps {
   vod: VodData;
@@ -24,21 +22,8 @@ const cardHoverVariants = {
   whileTap: { scale: 0.98 },
 };
 
-const getThumbnail = (vod: VodData) => {
-  return vod.vod_uploads?.[0]?.thumbnail_url || vod.games?.[0]?.thumbnail_url || vod.thumbnail_url || null;
-};
-
-const getPlatform = (vod: VodData) => {
-  if (vod.platform === 'twitch') return 'twitch';
-  if (vod.platform === 'kick') return 'kick';
-  return null;
-};
-
 export default function Vod({ vod, priority }: VodProps) {
-  const DEFAULT_VOD = getVodLink(vod);
-  const DEFAULT_THUMBNAIL = getThumbnail(vod);
-  const platform = getPlatform(vod);
-  const chapterCount = vod.chapters?.length ?? 0;
+  const watchLink = `/watch/${vod.id}`;
 
   return (
     <div className="mb-2 block w-full min-w-0">
@@ -54,33 +39,22 @@ export default function Vod({ vod, priority }: VodProps) {
             className="absolute inset-0 overflow-hidden rounded-md bg-[#222230]"
             whileHover={{ x: -6, y: -6 }}
           >
-            {DEFAULT_VOD ? (
-              <Link to={DEFAULT_VOD} className="absolute inset-0 block">
+            <Link to={watchLink} className="absolute inset-0 block" aria-label={`Watch ${vod.title}`}>
+              {vod.thumbnail_url ? (
                 <img
                   className="thumbnail h-full w-full object-cover"
                   alt=""
-                  src={DEFAULT_THUMBNAIL || undefined}
+                  src={vod.thumbnail_url}
                   width={640}
                   height={360}
                   loading={priority ? 'eager' : 'lazy'}
                   fetchPriority={priority ? 'high' : 'auto'}
                   decoding="async"
                 />
-              </Link>
-            ) : DEFAULT_THUMBNAIL ? (
-              <img
-                className="thumbnail h-full w-full object-cover"
-                alt=""
-                src={DEFAULT_THUMBNAIL || undefined}
-                width={640}
-                height={360}
-                loading={priority ? 'eager' : 'lazy'}
-                fetchPriority={priority ? 'high' : 'auto'}
-                decoding="async"
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-sm text-[#9ca3af]">?</div>
-            )}
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-sm text-[#9ca3af]">?</div>
+              )}
+            </Link>
             {vod.is_live && (
               <div className="absolute top-2 left-2 z-10">
                 <span className="inline-flex items-center gap-1.5 rounded bg-[#E40005]/90 px-2 py-0.5 text-[10px] font-bold text-white">
@@ -89,64 +63,36 @@ export default function Vod({ vod, priority }: VodProps) {
                 </span>
               </div>
             )}
-            {platform && (
-              <div className="absolute top-2 right-2 z-10">
-                <span className="inline-flex items-center justify-center rounded bg-black/60 p-1 backdrop-blur-sm">
-                  {platform === 'twitch' ? (
-                    <TwitchIcon width={14} height={14} className="text-[#9146FF]" />
-                  ) : platform === 'kick' ? (
-                    <KickIcon width={14} height={14} className="text-[#53fc18]" />
-                  ) : null}
-                </span>
-              </div>
-            )}
-            <div className="absolute bottom-0 left-0">
+            <div className="pointer-events-none absolute bottom-0 left-0">
               <span className="bg-black/60 p-1.5 text-xs text-white">
                 {DATE_FORMATTER.format(new Date(vod.created_at)).replace(',', '')}
               </span>
             </div>
-            <div className="absolute right-0 bottom-0">
+            <div className="pointer-events-none absolute right-0 bottom-0">
               <span className="bg-black/60 p-1.5 text-xs text-white">{toHHMMSS(vod.duration)}</span>
             </div>
           </motion.div>
         </motion.div>
         <div className="mt-2.5 mb-1 flex items-center gap-2.5 px-0.5">
-          {chapterCount > 0 && (
-            <div className="shrink-0 overflow-hidden rounded-sm ring-1 ring-[#222230]">
-              <img
-                src={getImage(vod.chapters?.[0]?.image, 40, 53)}
-                className="block h-[53px] w-[40px] object-cover"
-                alt={vod.chapters?.[0]?.name || 'Category'}
-                loading="lazy"
-              />
-            </div>
-          )}
-
           <div className="flex min-w-0 flex-1 flex-col justify-center">
             <div className="w-full min-w-0">
-              {DEFAULT_VOD ? (
-                <Link
-                  to={DEFAULT_VOD}
-                  className="inline-flex max-w-full min-w-0 no-underline"
-                >
-                  <CustomWidthTooltip title={vod.title}>
-                    <span className="truncate text-sm font-medium text-[#f0f0f5] transition-colors hover:text-primary">
-                      {vod.title}
-                    </span>
-                  </CustomWidthTooltip>
-                </Link>
-              ) : (
+              <Link to={watchLink} className="inline-flex max-w-full min-w-0 no-underline">
                 <CustomWidthTooltip title={vod.title}>
-                  <span className="truncate text-sm font-medium text-[#f0f0f5]">{vod.title}</span>
+                  <span className="truncate text-sm font-medium text-[#f0f0f5] transition-colors hover:text-primary">
+                    {vod.title}
+                  </span>
                 </CustomWidthTooltip>
-              )}
+              </Link>
             </div>
 
             <div className="mt-1.5 flex flex-nowrap items-center gap-1.5">
-              {chapterCount > 0 && <Chapters vod={vod} />}
-
               <div className="ml-auto">
-                <WatchMenu vod={vod} />
+                <Link
+                  to={watchLink}
+                  className="border border-primary text-primary font-semibold flex items-center gap-1 px-3 py-1 rounded hover:bg-primary/10 transition-colors cursor-pointer"
+                >
+                  <Play size={16} /> Watch
+                </Link>
               </div>
             </div>
           </div>

@@ -1,9 +1,11 @@
-import { Home, Gamepad2, Menu, BookOpen, AlertCircle, Film, Lightbulb } from 'lucide-react';
+import { Home, Menu, AlertCircle, Film } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { GITHUB_URL } from '../config';
 import CustomLink from '../utils/CustomLink';
 
 interface SocialLink {
   path: string;
+  label?: string;
   icon: React.ReactNode;
 }
 
@@ -14,12 +16,9 @@ interface DrawerProps {
 const mainLinks = [
   { title: `Home`, path: `/`, icon: <Home className="text-primary" size={20} /> },
   { title: `Vods`, path: `/vods`, icon: <Film className="text-primary" size={20} /> },
-  { title: `Games`, path: `/games`, icon: <Gamepad2 className="text-primary" size={20} /> },
-  { title: 'Library', path: '/library', icon: <BookOpen className="text-primary" size={20} /> },
-  { title: 'Ideas', path: '/suggestions', icon: <Lightbulb className="text-primary" size={20} /> },
   {
     title: `Issues`,
-    path: `${import.meta.env.VITE_GITHUB}/issues`,
+    path: `${GITHUB_URL}/issues`,
     icon: <AlertCircle className="text-primary" size={20} />,
   },
 ];
@@ -59,10 +58,11 @@ export default function DrawerComponent({ socials }: DrawerProps) {
             </div>
           ))}
           <div className="flex p-4 gap-4">
-            {socials.map(({ path, icon }) => (
+            {socials.map(({ path, label, icon }) => (
               <a
                 key={path}
                 href={path}
+                aria-label={label}
                 rel="noopener noreferrer"
                 target="_blank"
                 className="hover:opacity-70 transition-opacity"

@@ -1,5 +1,5 @@
 import { useEffect, Component, ReactNode } from 'react';
-import Logo from '../assets/loading.gif';
+import Logo from '../assets/logo.svg';
 import CustomLink from './CustomLink';
 
 interface ErrorViewProps {
@@ -13,7 +13,7 @@ const ErrorView = ({ channel }: ErrorViewProps) => {
 
   return (
     <div className="flex flex-col justify-center items-center h-full w-full">
-      <img src={Logo} alt="" style={{ height: 'auto', maxWidth: '200px' }} />
+      <img src={Logo} alt="" style={{ height: 'auto', width: 96 }} />
       <div className="flex justify-center mt-4">
         <h5 className="text-red-400 text-xl font-semibold">Something went wrong</h5>
       </div>

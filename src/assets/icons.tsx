@@ -113,5 +113,3 @@ export const KickIcon = function KickIcon({ className = '', size = 24, ...props 
     </svg>
   );
 };
-
-

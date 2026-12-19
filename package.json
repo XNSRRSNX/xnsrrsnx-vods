@@ -1,5 +1,5 @@
 {
-  "name": "xqc",
+  "name": "xnsrrsnx-vods",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -7,10 +7,8 @@
   },
   "dependencies": {
     "@daypicker/react": "^10.0.1",
-    "@op-archives/vod-components": "^0.1.62",
     "@tanstack/react-query": "^5.101.2",
     "framer-motion": "^12.42.2",
-    "humanize-duration": "^3.34.0",
     "lucide-react": "^1.23.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
@@ -19,14 +17,12 @@
   },
   "scripts": {
     "dev": "vite --force --no-open",
-    "start": "nodemon --signal SIGKILL --watch .yalc --exec npm run dev",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src/ --fix"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.2",
-    "@types/humanize-duration": "^3.27.4",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
@@ -36,7 +32,6 @@
     "eslint-plugin-import-x": "^4.17.1",
     "eslint-plugin-prettier": "^5.5.6",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
-    "nodemon": "^3.1.14",
     "prettier": "^3.9.4",
     "sharp": "^0.35.3",
     "svgo": "^4.0.1",
@@ -45,7 +40,6 @@
     "typescript-eslint": "^8.62.1",
     "vite": "^8.1.3",
     "vite-plugin-compression2": "^2.5.3",
-    "vite-plugin-image-optimizer": "^2.0.3",
-    "yalc": "^1.0.0-pre.53"
+    "vite-plugin-image-optimizer": "^2.0.3"
   }
 }

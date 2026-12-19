@@ -45,17 +45,14 @@ declare const __GIT_HASH__: string;
 
 interface ViteEnv {
   VITE_CHANNEL: string;
-  VITE_ARCHIVE_API_BASE: string;
-  VITE_START_DATE: string;
   VITE_GITHUB: string;
-  VITE_DOMAIN: string;
-  VITE_DEFAULT_DELAY: string;
-  VITE_TWITCH_ID: string;
-  VITE_CDN: string;
-  /** Optional. Defaults to '/api' on the same site. */
-  VITE_SUGGESTIONS_API_BASE?: string;
-  /** Optional. Cloudflare Turnstile site key; leave unset while Turnstile is off. */
-  VITE_TURNSTILE_SITE_KEY?: string;
+  /** Optional. Deployed URL (no trailing slash), used for share previews. */
+  VITE_DOMAIN?: string;
+  VITE_TWITCH_URL: string;
+  VITE_KICK_URL: string;
+  VITE_YOUTUBE_URL: string;
+  VITE_YOUTUBE_API_KEY: string;
+  VITE_YOUTUBE_PLAYLIST_ID: string;
 }
 
 interface ImportMeta {
@@ -68,5 +65,4 @@ interface ImportMeta {
 
 interface Window {
   __GIT_HASH__: string;
-  adsbygoogle: unknown[];
 }

@@ -1,41 +1,29 @@
-import { useQuery, QueryClient, keepPreviousData } from '@tanstack/react-query';
-import { listVods, type VodData } from './archive-client';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { getVod, listVods, type VodData } from './youtube-client';
 
-interface ListVodsParams {
-  limit?: number | string;
-  page?: number | string;
-  sort?: string;
-  order?: string;
-  platform?: string;
-  from?: string;
-  to?: string;
-  uploaded?: string;
-  game?: string;
-  game_id?: string;
-  title?: string;
-  chapter?: string;
-}
+const STALE_TIME = 10 * 60 * 1000;
 
-interface VodsResponse {
-  data: VodData[];
-  meta: { total: number };
-}
-
-export function useVods(params: ListVodsParams) {
-  return useQuery<VodsResponse>({
-    queryKey: ['vods', params],
-    queryFn: ({ signal }) => listVods({ ...params, signal }),
-    enabled: params.limit !== undefined && params.page !== undefined,
-    refetchOnMount: false,
-    staleTime: 5 * 60 * 1000,
-    placeholderData: keepPreviousData,
+/** The whole playlist, newest first. Filtering and paging happen in the UI. */
+export function useVods() {
+  return useQuery<VodData[]>({
+    queryKey: ['vods'],
+    queryFn: ({ signal }) => listVods(signal),
+    staleTime: STALE_TIME,
+    retry: 1,
+    throwOnError: false,
   });
 }
 
-export const prefetchNextPageVods = (queryClient: QueryClient, params: ListVodsParams) => {
-  queryClient.prefetchQuery({
-    queryKey: ['vods', params],
-    queryFn: ({ signal }) => listVods({ ...params, signal }),
-    staleTime: 5 * 60 * 1000,
+export function useVod(videoId: string) {
+  const queryClient = useQueryClient();
+
+  return useQuery<VodData | null>({
+    queryKey: ['vod', videoId],
+    queryFn: ({ signal }) => getVod(videoId, signal),
+    initialData: () => queryClient.getQueryData<VodData[]>(['vods'])?.find((v) => v.id === videoId),
+    staleTime: STALE_TIME,
+    enabled: !!videoId,
+    retry: 1,
+    throwOnError: false,
   });
-};
+}

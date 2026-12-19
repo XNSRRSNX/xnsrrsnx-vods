@@ -21,10 +21,6 @@
   --color-text-primary: #f0f0f5;
   --color-text-secondary: #9ca3af;
 
-  --color-council: #e8b04a;
-  --color-council-soft: rgba(232, 176, 74, 0.12);
-  --color-upvote: #34d399;
-  --color-downvote: #fb7185;
 
   --animate-spin: spin 1s linear infinite;
   @keyframes spin {
@@ -168,8 +164,4 @@ input[type='date']::-webkit-calendar-picker-indicator {
   .simplebar-content-wrapper {
     overflow-x: hidden !important;
   }
-}
-
-ins.adsbygoogle[data-ad-status='unfilled'] {
-  display: none !important;
 }
